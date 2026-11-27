@@ -73,7 +73,7 @@
 
   <div class="wallet" id="wallet">
     <a id="apple" href="theo-arampampaslis.pkpass"><img src="add-to-apple-wallet.svg" alt="Add to Apple Wallet"></a>
-    <a id="google" href="#" hidden><img src="add-to-google-wallet.svg" alt="Add to Google Wallet"></a>
+    <a id="google" href="https://pay.google.com/gp/v/save/eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJjYXJkLXdhbGxldEB0aGVvLWJ1c2luZXNzLWNhcmQuaWFtLmdzZXJ2aWNlYWNjb3VudC5jb20iLCJhdWQiOiJnb29nbGUiLCJ0eXAiOiJzYXZldG93YWxsZXQiLCJpYXQiOjE3OTU3ODQ1MzQsIm9yaWdpbnMiOlsiaHR0cHM6Ly9naXR0aGVvMjAyMy5naXRodWIuaW8iXSwicGF5bG9hZCI6eyJnZW5lcmljT2JqZWN0cyI6W3siaWQiOiIzMzg4MDAwMDAwMDIzMjM3Mjc0LnRoZW9fY2FyZF8xIiwiY2xhc3NJZCI6IjMzODgwMDAwMDAwMjMyMzcyNzQudGhlb19idXNpbmVzc19jYXJkIn1dfX0.LCUpdwLkSLY4WdiJ0CkkDLadNVZreuk6Jkd_LxmqAF2Qyggna56zadsnrGrVOiem097zZVE5sImzrmarwMS8wFHOOreLt_wn0JutQn-9O3ooGbrfqoDV26f4ccNVrcKeR-fIyHq6Ek6RMFJwSKlq39SgmgVr5CXDa1GiL8UQI0kYKVKigYSmhrY33qsG-9kV0L0BpabDlyJmAELSC5z7IEo-2ufGT8g485aiQPG5Hh7uiAAMjfSHogTfW2opdoeCr3kSDyaitLpKDf9DM41yFv_5r5SAQNrDhNKnJlVJU7ADYKuZpSos2GO5c-KJdy6sJBb1KmoLSkD-zbJy3J0AkQ"><img src="add-to-google-wallet.svg" alt="Add to Google Wallet"></a>
   </div>
 
   <section class="box">
@@ -95,6 +95,7 @@
 <script>
 const ua = navigator.userAgent;
 if (/Android/i.test(ua)) document.getElementById('apple').hidden = true;
+else if (/iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) document.getElementById('google').hidden = true;
 const url = 'https://gittheo2023.github.io/card/';
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200)}
 document.getElementById('share').addEventListener('click', async () => {
