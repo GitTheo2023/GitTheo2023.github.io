@@ -80,29 +80,32 @@
     <ol>
       <li>Open this page in <b>Safari</b> and tap <b>Copy signature</b>.</li>
       <li>Settings → <b>Apps</b> → <b>Mail</b> → <b>Signature</b>; delete “Sent from my iPhone”, then long-press → <b>Paste</b>.</li>
-      <li>If the look gets plain, shake the phone and tap <b>Undo Change Attributes</b>.</li>
+      <li><b>Right after pasting, shake the phone</b> and tap <b>Undo Change Attributes</b> — this brings back the photo, colours and fonts.</li>
+      <li>Do it for each mail account listed there (or choose <b>All Accounts</b>).</li>
     </ol>
+    <p style="font-size:13px;color:#5a6275;margin:6px 0 0">The <b>Gmail app</b> on the phone can only send a plain-text signature. For the photo, send from Apple Mail, or from Gmail on a computer.</p>
   </details>
 </div>
 <script>
 document.getElementById('copy').addEventListener('click', async () => {
   const sig = document.getElementById('sig');
-  const clone = sig.cloneNode(true);
-  clone.querySelectorAll('img').forEach(i => { i.setAttribute('src', i.src); }); // full web addresses
-  const html = clone.innerHTML.trim();
   const msg = document.getElementById('msg');
+  const done = 'Copied ✓ Now paste it in your mail settings.';
+  // 1) native copy of the signature as shown (Safari/iPhone keep pictures best this way)
+  sig.querySelectorAll('img').forEach(i => i.setAttribute('src', i.src)); // full web addresses
+  const r = document.createRange(); r.selectNodeContents(sig);
+  const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+  let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+  s.removeAllRanges();
+  if (ok) { msg.textContent = done; return; }
+  // 2) fallback: clipboard API
   try {
     await navigator.clipboard.write([new ClipboardItem({
-      'text/html': new Blob([html], {type: 'text/html'}),
+      'text/html': new Blob([sig.innerHTML.trim()], {type: 'text/html'}),
       'text/plain': new Blob([sig.innerText], {type: 'text/plain'})
     })]);
-    msg.textContent = 'Copied ✓ Now paste it in your mail settings.';
-  } catch (e) {
-    const r = document.createRange(); r.selectNodeContents(sig);
-    const s = getSelection(); s.removeAllRanges(); s.addRange(r);
-    const ok = document.execCommand('copy'); s.removeAllRanges();
-    msg.textContent = ok ? 'Copied ✓ Now paste it in your mail settings.' : 'Select the signature and copy it by hand.';
-  }
+    msg.textContent = done;
+  } catch (e) { msg.textContent = 'Select the signature and copy it by hand.'; }
 });
 </script>
 </body>
